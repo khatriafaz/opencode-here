@@ -1,0 +1,44 @@
+{
+  "name": "opencode-here",
+  "displayName": "OpenCode Here",
+  "description": "Adds an Explorer context menu action to open OpenCode in Ghostty on macOS.",
+  "version": "0.0.1",
+  "publisher": "afaz",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:opencodeHere.openInGhostty"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "opencodeHere.openInGhostty",
+        "title": "Open OpenCode in Ghostty"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "opencodeHere.openInGhostty",
+          "when": "isMac && resourceScheme == file",
+          "group": "navigation@100"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.16.0",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.6.2"
+  }
+}
